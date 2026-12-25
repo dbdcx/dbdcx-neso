@@ -1,0 +1,32 @@
+name: neso
+title: "NESO: British Generation Mix"
+description: >
+  The half-hourly generation mix and carbon intensity of electricity in Great Britain since 2009, from the National
+  Energy System Operator.
+version: 0.0.1
+logo:
+  light_theme: logo/light.svg
+  dark_theme: logo/dark.svg
+  monochrome: logo/monochrome.svg
+
+functions:
+  - name: neso_generation_mix
+    kind: table
+    description: "GB generation mix and carbon intensity (NESO)."
+    parameters:
+      - name: limit
+        type: bigint
+        optional: true
+      - name: offset
+        type: bigint
+        optional: true
+
+examples:
+  - title: "GB generation mix and carbon intensity (NESO)"
+    description: The first 10 rows.
+    function: neso_generation_mix
+    statements:
+      - |
+        SELECT *
+        FROM neso_generation_mix("limit" => 48)
+        LIMIT 10

@@ -1,0 +1,5 @@
+# Hyper knows the columns of every function. No row is asked for, so no request is sent
+query N
+SELECT count(*) FROM (SELECT * FROM neso_generation_mix("limit" => 48) LIMIT 0)
+----
+0
