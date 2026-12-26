@@ -3,7 +3,7 @@ title: "NESO: British Generation Mix"
 description: >
   The half-hourly generation mix and carbon intensity of electricity in Great Britain since 2009, from the National
   Energy System Operator.
-version: 0.0.2
+version: 0.0.3
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
