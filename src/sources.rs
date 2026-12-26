@@ -46,7 +46,6 @@ impl Source for GenerationMix {
         ("RENEWABLE_perc", Type::Double),
         ("FOSSIL_perc", Type::Double),
     ];
-    const RECORDS: &'static [&'static str] = &["result", "records"];
 
     fn url(call: &Metadata) -> Result<Url, Error> {
         Ok(Url::new("https://api.neso.energy/api/3/action/datastore_search")
