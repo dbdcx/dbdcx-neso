@@ -17,9 +17,11 @@ functions:
       - name: limit
         type: bigint
         optional: true
+        description: How many half-hours to read, the newest first, from 1 to 40000. Without it, 17520, a year.
       - name: offset
         type: bigint
         optional: true
+        description: How many half-hours to skip, to read older ones. Without it, 0.
 
 examples:
   - title: "GB generation mix and carbon intensity (NESO)"
