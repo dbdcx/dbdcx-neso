@@ -5,7 +5,9 @@ use std::cell::RefCell;
 use std::sync::LazyLock;
 
 use dbdcx::arrow_array::cast::AsArray;
+use dbdcx::arrow_array::types::TimestampMicrosecondType;
 use dbdcx::arrow_array::{Array, RecordBatch};
+use dbdcx::arrow_schema::DataType;
 use dbdcx_driver::{Argument, Call, Extension, Host, HttpRequest, HttpResponse, Kind, Output, Result};
 
 static EXTENSION: LazyLock<Extension> = LazyLock::new(|| {
@@ -74,7 +76,14 @@ fn column(output: &Output, name: &str) -> Vec<String> {
             if column.is_null(row) {
                 "NULL".to_owned()
             } else {
-                column.as_string::<i32>().value(row).to_owned()
+                match column.data_type() {
+                    DataType::Timestamp(_, _) => column
+                        .as_primitive::<TimestampMicrosecondType>()
+                        .value_as_datetime(row)
+                        .unwrap()
+                        .to_string(),
+                    _ => column.as_string::<i32>().value(row).to_owned(),
+                }
             }
         };
         (0..batch.num_rows()).map(value).collect::<Vec<_>>()
@@ -105,7 +114,7 @@ fn reads_neso_generation_mix() {
         [Argument::Integer(48)],
         "https://api.neso.energy/api/3/action/datastore_search",
         "neso_generation_mix.json",
-        &[("DATETIME", &["2026-12-25T17:00:00", "2026-12-25T16:30:00"])],
+        &[("DATETIME", &["2026-12-25 17:00:00", "2026-12-25 16:30:00"])],
     );
 }
 

@@ -34,7 +34,7 @@ SELECT * FROM neso_generation_mix("limit" => 48) LIMIT 10
 
 | Column | Type | |
 | --- | --- | --- |
-| `DATETIME` | varchar | Start of the half-hour, UTC. |
+| `DATETIME` | timestamp with time zone | Start of the half-hour, UTC. |
 | `GAS` | double | Generation from gas, MW. |
 | `COAL` | double | Generation from coal, MW. |
 | `NUCLEAR` | double | Generation from nuclear, MW. |

@@ -12,7 +12,7 @@ pub struct GenerationMix;
 
 impl Source for GenerationMix {
     const COLUMNS: &'static [Column] = &[
-        ("DATETIME", Type::Varchar),
+        ("DATETIME", Type::Timestamp),
         ("GAS", Type::Double),
         ("COAL", Type::Double),
         ("NUCLEAR", Type::Double),
